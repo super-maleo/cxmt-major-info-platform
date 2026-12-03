@@ -137,7 +137,7 @@ input:disabled,select:disabled{background:var(--panel);color:var(--mut)}
 .msg{max-width:86%;padding:10px 14px;border-radius:8px;font-size:14px}
 .msg.u{align-self:flex-end;background:#000;color:#fff}.msg.a{align-self:flex-start;background:var(--panel);border:1px solid var(--line)}
 .cite{display:inline-block;font-size:12px;margin:6px 6px 0 0;padding:1px 8px;border:1px solid var(--tea);color:var(--tea);border-radius:3px;cursor:pointer;background:none}
-.toast{position:fixed;right:20px;bottom:20px;background:#000;color:#fff;padding:12px 16px;border-left:4px solid var(--g);border-radius:4px;font-size:14px;z-index:60;max-width:380px;transform:translateY(120px);opacity:0;transition:.25s;pointer-events:none}
+.toast{position:fixed;left:50%;margin-left:-190px;width:380px;bottom:24px;background:#000;color:#fff;padding:12px 16px;border-left:4px solid var(--g);border-radius:4px;font-size:14px;z-index:60;max-width:380px;transform:translateY(120px);opacity:0;transition:.25s;pointer-events:none}
 .toast.on{transform:none;opacity:1}
 .empty{padding:28px;text-align:center;color:var(--mut)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex-wrap:wrap}
@@ -166,13 +166,27 @@ input:disabled,select:disabled{background:var(--panel);color:var(--mut)}
 .recent button i{width:30px;height:30px;border-radius:50%;background:#000;color:var(--g);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;flex:none}
 .recent button span{font-size:13px;line-height:1.3}.recent button small{display:block;color:var(--mut)}
 .scrim{display:none}
+.botfab{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border:0;border-radius:28px;padding:0 18px 0 6px;height:52px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:600;font-size:14px}
+.botfab i{width:40px;height:40px;border-radius:50%;background:var(--g);color:#000;display:grid;place-items:center}
+.botfab i svg{width:22px;height:22px}
+.bot{position:fixed;right:24px;bottom:88px;width:min(400px,calc(100vw - 32px));height:min(580px,calc(100vh - 120px));background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 48px rgba(0,0,0,.22);display:flex;flex-direction:column;z-index:46;overflow:hidden}
+.bot .bh{background:#000;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.bot .bh>div{flex:1;min-width:0}.bot .bh b{font-size:15px}.bot .bh small{display:block;color:#aaa;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bot .bh button{white-space:nowrap;background:none;border:0;color:#ccc;cursor:pointer;font-size:13px;min-height:32px}
+.bot .chat{flex:1;max-height:none;min-height:0;padding:12px}
+.bot .msg{max-width:92%;font-size:13.5px}
+.bot .sg{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line)}
+.bot .sg button{font-size:12.5px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:3px 10px;cursor:pointer;text-align:left}
+.bot form{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.bot form input{flex:1;font-size:14px;min-height:38px}
+@media(max-width:600px){.botfab span{display:none}.botfab{padding:0 6px;right:14px;bottom:14px}.bot{right:8px;bottom:76px;height:calc(100vh - 140px)}}
 @media(max-width:1180px){.recg>div:last-child{order:-1}}
 @media(prefers-reduced-motion:reduce){.toast,.sw:after{transition:none}}
 @media(max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g64{grid-template-columns:minmax(0,1fr)}.gs{width:200px}}
 @media(max-width:900px){.app{grid-template-columns:64px minmax(0,1fr)}.logo span,.side nav a span,.side nav a .n,.side .me{display:none}.logo{padding:16px 0;text-align:center}.logo b{font-size:15px}
 .side nav a{justify-content:center;padding:12px 0;position:relative}.side nav a .n2{display:block;position:absolute;top:6px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--g)}.g3,.g2{grid-template-columns:minmax(0,1fr)}.gs{display:none}.login{grid-template-columns:minmax(0,1fr)}.login .l{min-height:auto}}
 .side nav a .n2{display:none}
-@media(max-width:600px){.toast{top:66px;bottom:auto;left:12px;right:12px;max-width:none;transform:translateY(-140px)}.toast.on{transform:none}.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;width:240px;transform:translateX(-100%);transition:.2s}.side.open{transform:none}
+@media(max-width:600px){.toast{top:66px;bottom:auto;left:12px;right:12px;margin-left:0;width:auto;max-width:none;transform:translateY(-140px)}.toast.on{transform:none}.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;width:240px;transform:translateX(-100%);transition:.2s}.side.open{transform:none}
 .side .logo span,.side nav a span,.side nav a .n,.side .me{display:block}.side nav a{justify-content:flex-start;padding:10px 20px}.side nav a .n{display:inline-block}.side nav a .n2{display:none!important}.logo{text-align:left;padding:18px 20px}
 .scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25}.burger{display:grid}.av span{display:none}.topbar{padding:0 10px;gap:6px}
 .g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:20px}.bars .b{grid-template-columns:90px minmax(0,1fr) 70px}.paper td.k{width:92px}
@@ -197,7 +211,7 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}${pad(d.getMonth()
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)};
 const hash=s=>{let h1=0x811c9dc5,h2=0x1234567;for(const ch of s){const c=ch.charCodeAt(0);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}return((h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0'))};
 const days=t=>Math.max(0,(Date.now()-new Date(t.replace(' ','T')).getTime())/864e5);
-const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',new:'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 11v6M9 14h6',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',todo:'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',done:'M20 6L9 17l-5-5',db:'M4 6c0 1.7 3.6 3 8 3s8-1.3 8-3-3.6-3-8-3-8 1.3-8 3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',chart:'M3 3v18h18M7 15v3M12 10v8M17 6v12',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',flow:'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',form:'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2 2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2z',sliders:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',plug:'M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z',book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM20 17v5H6.5',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',menu:'M3 6h18M3 12h18M3 18h18',up:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'};
+const P={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',new:'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 11v6M9 14h6',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',todo:'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',done:'M20 6L9 17l-5-5',db:'M4 6c0 1.7 3.6 3 8 3s8-1.3 8-3-3.6-3-8-3-8 1.3-8 3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',inbox:'M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z',bell:'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',chat:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',chart:'M3 3v18h18M7 15v3M12 10v8M17 6v12',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',users:'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',flow:'M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9',form:'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2 2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2z',sliders:'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',plug:'M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z',book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM20 17v5H6.5',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',eye:'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',menu:'M3 6h18M3 12h18M3 18h18',bot:'M12 3v3M7 8h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3zM9 13h.01M15 13h.01M9.5 17h5M2 13v2M22 13v2',up:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12'};
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[k]}"/></svg>`;
 
 /* ================= 主数据 ================= */
@@ -242,9 +256,23 @@ const formName=(r)=>r.cat==='A01'?'购买或出售资产':r.cat==='A02'?'对外�
 const QUICK={1:['同意，请会签。','信息属实，同意报送。'],2:['无意见。','资金安排可行。','协议条款已审阅，无异议。'],3:['同意，按程序推进。','同意。'],4:['同意。','同意，请董办做好披露准备。'],5:['已受理，材料齐全。'],6:['同意董办初判。','需提交董事会审议后披露。']};
 
 /* ================= 状态 ================= */
+const QUOTA0=[
+ {id:'q1',grp:'日常关联交易',name:'向关联方采购原材料及设备',amt:6.0e9,base:4.12e9,src:'ERP 关联交易台账'},
+ {id:'q2',grp:'日常关联交易',name:'向关联方销售产品',amt:2.5e9,base:1.98e9,src:'ERP 关联交易台账'},
+ {id:'q3',grp:'日常关联交易',name:'接受关联方劳务及技术服务',amt:8.0e8,base:7.1e8,src:'ERP 关联交易台账'},
+ {id:'q4',grp:'日常关联交易',name:'向关联方租入资产',amt:3.0e8,base:1.2e8,src:'ERP 关联交易台账'},
+ {id:'q5',grp:'对外担保',name:'为全资及控股子公司提供担保（余额）',amt:3.0e10,base:1.8e10,src:'资金管理系统 + 本平台担保事项',linkCat:'A04'},
+ {id:'q6',grp:'金融衍生品',name:'外汇远期及掉期（最高合约余额）',amt:8.0e9,base:6.6e9,src:'资金管理系统'},
+ {id:'q7',grp:'募集资金使用',name:'12 英寸 DRAM 产线扩产项目',amt:2.0e10,base:7.6e9,src:'募集资金专户 + 本平台事项',linkIds:['20261121-01']},
+ {id:'q8',grp:'募集资金使用',name:'先进 DRAM 技术研发项目',amt:8.0e9,base:3.1e9,src:'募集资金专户'},
+ {id:'q9',grp:'募集资金使用',name:'补充流动资金',amt:4.0e9,base:4.0e9,src:'募集资金专户'},
+ {id:'q10',grp:'现金管理与理财',name:'闲置募集资金现金管理（最高余额）',amt:1.0e10,base:6.4e9,src:'资金管理系统'},
+ {id:'q11',grp:'现金管理与理财',name:'自有资金委托理财（最高余额）',amt:5.0e9,base:3.8e9,src:'资金管理系统'}];
+const QBASIS={'日常关联交易':'2026 年度日常关联交易预计 · 2026-08-28 股东大会审议通过','对外担保':'2026 年度担保额度预计 · 2026-08-28 股东大会审议通过','金融衍生品':'2026 年度外汇套期保值额度 · 2026-08-12 董事会审议通过','募集资金使用':'募集资金投资项目承诺投资额 · 招股说明书','现金管理与理财':'2026 年度现金管理及委托理财额度 · 2026-08-12 董事会审议通过'};
+const LEADHIST={'合同管理系统':[4820,36,21,13],'OA':[9640,28,15,12],'ERP':[1250,14,6,7],'共享盘':[310,9,5,3],'专用邮箱':[126,11,7,3]};
 const KEY='cxmt-mirs-v3';
 let S;
-const fresh=()=>({cfg:{assets:3600,mcap:6000,internal:1000,near:8},records:[],logs:[],leads:[],notes:[],chat:{},seq:{},me:null,recent:[],sources:null,cats:null});
+const fresh=()=>({quotas:JSON.parse(JSON.stringify(QUOTA0)),qT:'2026-12-02 02:00',cfg:{assets:3600,mcap:6000,internal:1000,near:8},records:[],logs:[],leads:[],notes:[],chat:{},seq:{},me:null,recent:[],sources:null,cats:null});
 const save=()=>{try{const {draft,ui,...x}=S;localStorage.setItem(KEY,JSON.stringify(x))}catch(e){}};
 let LAST='0'.repeat(16);
 const log=(rid,act,uid,detail,time)=>{const t=time||now(),who=nm(uid);const h=hash([t,rid,act,who,detail,LAST].join('|'));S.logs.push({t,rid,act,who,uid,detail,prev:LAST,h});LAST=h};
@@ -311,7 +339,7 @@ const seed=()=>{
  S.records.filter(r=>r.stage===7&&r.status!=='待披露').forEach(r=>r.thrSnap=thr(r));
  S.notes.forEach(n=>{if(n.t<'2026-11-25')n.read=true});
 };
-const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.records){S=Object.assign(fresh(),x);LAST=S.logs.length?S.logs[S.logs.length-1].h:'0'.repeat(16);return}}catch(e){}seed()};
+const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.records){S=Object.assign(fresh(),x);if(!x.quotas)S.quotas=JSON.parse(JSON.stringify(QUOTA0));LAST=S.logs.length?S.logs[S.logs.length-1].h:'0'.repeat(16);return}}catch(e){}seed()};
 const me=()=>UID[S.me];
 
 /* ================= 规则与权限 ================= */
@@ -328,6 +356,11 @@ const thr=r=>{
  if(r.cat==='A04'){lv='须提交董事会审议并披露';cls='bad';why='提供担保：不论金额，须经董事会审议并及时披露'}
  return {rows,lv,cls,why,pct:mx};
 };
+const qUse=q=>{const rs=S.records.filter(r=>r.kind==='首次报送'&&((q.linkCat&&r.cat===q.linkCat)||(q.linkIds||[]).includes(r.id)));
+ const done=rs.filter(r=>['已归档','已披露'].includes(r.status)&&r.date>='2026-01-01').reduce((a,r)=>a+r.amt,0),fly=rs.filter(r=>INFLIGHT.includes(r.status)).reduce((a,r)=>a+r.amt,0);
+ const act=q.base+(q.linkCat?done:0),rate=act/q.amt,rate2=(act+fly)/q.amt;return {act,fly,rate,rate2,left:q.amt-act,st:rate>1.0001?'超额':rate>=.9999?(fly?'在途将超额':'已用完'):rate2>1.0001?'在途将超额':rate>=.8||rate2>=.8?'预警':'正常',ids:rs.filter(r=>INFLIGHT.includes(r.status)).map(r=>r.id)}};
+const qCls=s=>s==='正常'?'ok':s==='已用完'?'':s==='预警'?'wa':'bad';
+const qWarn=()=>S.quotas.filter(q=>!['正常','已用完'].includes(qUse(q).st));
 const sens=r=>(Number(r.amt)>=1e9||r.rel||thr(r).cls==='bad')?'L3 内幕信息':'L2 内部';
 const handlers=r=>{
  if(r.status!=='审批中')return ['待披露','待审议'].includes(r.status)?['u11']:r.status==='已退回'||r.status==='草稿'?[r.by]:[];
@@ -356,12 +389,12 @@ const INFLIGHT=['审批中','已退回','待审议','待披露'];
 const unread=()=>S.notes.filter(n=>n.to===S.me&&!n.read).length;
 
 const NAVS={
- reporter:[['home','工作台','home'],['new','新建报送','new'],['mine','我的报送','list'],['leads','待确认线索','inbox'],['notes','消息中心','bell'],['kb','智能问答','chat']],
- head:[['home','工作台','home'],['todo','待我处理','todo'],['done','我已处理','done'],['library','本单位事项','db'],['notes','消息中心','bell'],['kb','智能问答','chat']],
- co:[['home','工作台','home'],['todo','待我会签','todo'],['done','我已处理','done'],['library','会签事项','db'],['notes','消息中心','bell'],['kb','智能问答','chat']],
- vp:[['home','工作台','home'],['todo','待我审批','todo'],['done','我已处理','done'],['library','事项查询','db'],['stats','统计分析','chart'],['notes','消息中心','bell'],['kb','智能问答','chat']],
- ir:[['home','工作台','home'],['todo','待我处理','todo'],['library','信息库','db'],['leads','线索中心','inbox'],['monitor','流程监控','clock'],['insiders','内幕信息知情人','eye'],['stats','统计分析','chart'],['notes','消息中心','bell'],['kb','智能问答','chat'],['audit','审计日志','shield']],
- sec:[['home','工作台','home'],['todo','待我确认','todo'],['library','信息库','db'],['insiders','内幕信息知情人','eye'],['stats','统计分析','chart'],['notes','消息中心','bell'],['kb','智能问答','chat']],
+ reporter:[['home','工作台','home'],['new','新建报送','new'],['mine','我的报送','list'],['leads','待确认线索','inbox'],['notes','消息中心','bell']],
+ head:[['home','工作台','home'],['todo','待我处理','todo'],['done','我已处理','done'],['library','本单位事项','db'],['notes','消息中心','bell']],
+ co:[['home','工作台','home'],['todo','待我会签','todo'],['done','我已处理','done'],['library','会签事项','db'],['notes','消息中心','bell']],
+ vp:[['home','工作台','home'],['todo','待我审批','todo'],['done','我已处理','done'],['library','事项查询','db'],['stats','统计分析','chart'],['notes','消息中心','bell']],
+ ir:[['home','工作台','home'],['todo','待我处理','todo'],['library','信息库','db'],['leads','线索中心','inbox'],['monitor','流程监控','clock'],['insiders','内幕信息知情人','eye'],['stats','统计分析','chart'],['notes','消息中心','bell'],['audit','审计日志','shield']],
+ sec:[['home','工作台','home'],['todo','待我确认','todo'],['library','信息库','db'],['insiders','内幕信息知情人','eye'],['stats','统计分析','chart'],['notes','消息中心','bell']],
  admin:[['adm-users','用户管理','users'],['adm-roles','角色权限','lock'],['adm-flow','流程配置','flow'],['adm-forms','事项类别与表单','form'],['adm-rules','披露规则参数','sliders'],['adm-sources','采集源管理','plug'],['adm-dict','数据字典','book'],['audit','审计日志','shield']]};
 NAVS.ceo=NAVS.vp;
 const navOf=()=>NAVS[me().role];
@@ -413,7 +446,8 @@ V.home=()=>{
   const ing=vis.filter(r=>INFLIGHT.includes(r.status)),over=ing.filter(r=>r.status==='审批中').filter(r=>wdays(lastT(r))>(SLA[r.stage]||1));
   const warn=vis.filter(r=>r.kind==='首次报送'&&['审批中','待披露'].includes(r.status)).map(r=>({r,t:thr(r)})).filter(x=>x.t.cls==='bad'||x.t.cls==='wa');
   k=kpi('待我处理',td.length,'','todo')+kpi('流程在途',ing.length,'gr',r0==='ir'?'monitor':'library',`其中超时 ${over.length} 件`)+kpi('待审议 / 待披露',vis.filter(r=>['待审议','待披露'].includes(r.status)).length,'wa','library')+(r0==='ir'?kpi('待处理线索',myLeads().length,'bd','leads'):kpi('本年已披露',vis.filter(r=>r.status==='已披露').length,'','library'));
-  main=`<div class="card"><h2>待我处理</h2>${recTable(td,{act:1,empty:'暂无待办'})}</div>
+  const qw=qWarn();
+  main=`${qw.length?`<div class="alert wa" style="cursor:pointer" data-go="stats">年度额度预警：${qw.length} 项额度使用率已超过 80% 或在途事项将导致超额，<b>查看统计分析</b></div>`:''}<div class="card"><h2>待我处理</h2>${recTable(td,{act:1,empty:'暂无待办'})}</div>
   <div class="card" style="margin-top:16px"><h2>披露标准预警</h2>${warn.length?warn.map(({r,t})=>`<div style="cursor:pointer;margin:0 0 12px" data-go="rec-${r.id}"><div class="row" style="justify-content:space-between;gap:6px"><span>${esc(r.title)} <span class="note">${curStep(r)}</span></span><span class="pill ${t.cls}">${t.lv}</span></div><div class="tr" style="margin-top:4px"><div class="${t.cls==='bad'?'r':'w'}" style="width:${Math.min(100,Math.max(4,t.pct*1000))}%"></div></div></div>`).join(''):'<p class="empty">暂无</p>'}</div>`;
  }else if(r0==='admin'){location.hash='#adm-users';return ''}
  else{
@@ -569,6 +603,7 @@ V.rec=id=>{
   return `<div class="fs ${cls}"><i>${cls==='done'?'✓':cls==='rej'?'!':i+1}</i><div><div class="who">${s}</div><div class="op">${txt}</div></div></div>`}).join('')}
   <div class="fs ${['已归档','已披露'].includes(r.status)?'done':r.status==='待披露'?'cur':''}"><i>${['已归档','已披露'].includes(r.status)?'✓':'8'}</i><div><div class="who">归档 / 披露</div><div class="op">${r.status==='已披露'?'已披露 公告 '+esc(r.ann?.no):r.status==='已归档'?(r.term?'董事会未通过，事项终止':'无需披露，已归档'):r.status==='待审议'?'待董事会审议':r.status==='待披露'?'待董办登记公告':''}</div></div></div></div></div>
  ${u.role==='reporter'||u.role==='co'?'':`<div class="card"><h2>披露标准测算 <span class="pill ${t.cls}">${t.lv}</span></h2><div class="bars">${t.rows.map(x=>`<div class="b"><span>${x[0].split(' / ')[1]}</span><div class="tr"><div class="${x[3]>=.08?'w':'g'}" style="width:${Math.min(100,x[3]*1000)}%"></div></div><span class="num">${(x[3]*100).toFixed(2)}%</span></div>`).join('')}</div>${t.why?`<p class="note">${esc(t.why)}</p>`:''}</div>`}
+ ${['vp','ceo','ir','sec'].includes(u.role)?S.quotas.filter(q=>(q.linkCat&&q.linkCat===r.cat)||(q.linkIds||[]).includes(r.id)).map(q=>{const x=qUse(q);return `<div class="card"><h2>占用年度额度 <span class="pill ${qCls(x.st)}">${x.st}</span></h2><p style="font-size:14px;margin:0 0 8px">${esc(q.name)}</p><div class="tr"><div class="${x.rate2>=1?'r':x.rate2>=.8?'w':'g'}" style="width:${Math.min(100,x.rate2*100)}%"></div></div><p class="note">已发生 ${wan(x.act)} + 在途 ${wan(x.fly)} / 额度 ${wan(q.amt)}（${(x.rate2*100).toFixed(1)}%）</p></div>`}).join(''):''}
  ${chain.length>1?`<div class="card"><h2>关联报送</h2><div class="tl">${chain.map(c=>{const x=S.records.find(y=>y.id===c);return x&&canSee(x)?`<div class="it"><div class="note">${x.date} · ${x.kind}${x.ptype?' · '+esc(x.ptype):''}</div><a href="#rec-${x.id}" class="mono">${x.id}</a> ${x.id===r.id?'<span class="pill dk">当前</span>':stPill(x.status)}</div>`:''}).join('')}</div></div>`:''}</div></div>`;
 };
 const insiders=r=>{const seen={},out=[];S.logs.filter(l=>l.rid===r.id&&l.uid).forEach(l=>{if(!seen[l.uid]){seen[l.uid]=1;const u=UID[l.uid];out.push({name:u.name,unit:u.unit,post:u.post,t:l.t,way:l.act==='提交报送'||l.act==='保存草稿'?'事项报送':l.act==='查阅'?'查阅':'审批流转'})}});
@@ -592,17 +627,23 @@ V.notes=()=>{const l=S.notes.filter(n=>n.to===S.me).slice().reverse();
 /* ---------- 智能问答 ---------- */
 const answer=q=>{
  const rs=S.records.filter(r=>visible(r)&&r.status!=='草稿');let txt='',cites=[];
+ if(/这个|该事项|本事项|这件|这笔/.test(q)&&S.ui.ctx&&!/\d{8}-\d{2}/.test(q))q=S.ui.ctx+' '+q;
  const idm=q.match(/\d{8}-\d{2}/);
  if(idm){const r=S.records.find(x=>x.id===idm[0]);if(!r)return {txt:`未找到编号为 ${idm[0]} 的事项。`,cites:[]};if(!rs.includes(r))return {txt:`您没有查看事项 ${idm[0]} 的权限。`,cites:[]};
+  if(/材料|提交什么|需要提交/.test(q))return answer(CN[r.cat]+'需要提交哪些材料');
+  if(/披露/.test(q)){const t=thr(r);return {txt:`「${r.title}」系统测算：${t.lv}（最高指标占比 ${(t.pct*100).toFixed(2)}%）${t.why?'，'+t.why:''}。${r.dj?`披露判断：${r.dj}${r.ops[6]?'（董秘已确认）':'（董办初判）'}。`:'尚未形成披露判断，将由董办受理时初判、董秘确认。'}${r.ann?'已披露，公告编号 '+r.ann.no+'。':''}`,cites:[r.id]}}
   const t=thr(r);return {txt:`「${r.title}」（${r.unit}）当前状态：${r.status}${r.status==='审批中'?'，处于'+STAGES[r.stage]+'环节，处理人 '+handlers(r).map(nm).join('、'):''}${r.status==='已退回'?'，退回意见：'+(r.back?.txt||'').replace(/[。.]$/,''):''}。系统测算：${t.lv}${r.dj?'；披露判断：'+r.dj:''}${r.ann?'；公告 '+r.ann.no:''}。`,cites:[r.id,...r.progress]}}
  const match=kw=>{const ks=[...new Set(kw)].filter(c=>c.trim());const sc=rs.filter(r=>r.kind==='首次报送').map(r=>({r,s:ks.filter(ch=>r.title.includes(ch)).length})).sort((a,b)=>b.s-a.s);return sc[0]&&sc[0].s>=Math.max(3,Math.ceil(ks.length*.6))?sc[0].r:null};
  const scope=me().role==='reporter'||me().role==='head'?`（检索范围：${me().unit}）`:'';
  if(/累计|合计|总额|多少/.test(q)&&/投资/.test(q)){const l=rs.filter(r=>r.cat==='A02'&&r.kind==='首次报送');const s=l.reduce((a,r)=>a+r.amt,0);txt=`已报送对外投资事项 ${l.length} 项，涉及金额合计 ${wan(s)}${scope}：`+l.map(r=>`${r.title}（${wan(r.amt)}，${r.status}）`).join('；')+'。';cites=l.map(r=>r.id)}
  else if(/材料|附件|提交什么|需要提交|填什么|怎么报/.test(q)){const c=/投资/.test(q)?'A02':'A01';txt=c==='A01'?'购买或出售资产需提交：重大交易事项流转审批表；购买或出售资产信息表（交易对方、是否关联方、交易金额与累计金额、标的基本情况含最近一年又一期财务数据、交易各方情况、协议主要内容及履约安排）；协议草案（如有）。签署协议、交易发生重大变化、完成有权部门审批、未按约定付款或过户、完成工商变更或过户时，需提交进展流转审批表及进展信息表并附证明文件。':'对外投资需提交流转审批表及对外投资信息表，按新设公司、投资新项目、对现有公司增资、对关联标的增资、与关联方共同投资五类填写；涉及非主业、境外投资或员工持股安排的须说明；属于开展新业务的须说明行业、管理、原因及准备情况。发生重大变化或注销子公司时提交进展报送。';cites=['《重大信息内部报告制度》附表']}
- else if(/关联/.test(q)){const l=rs.filter(r=>r.rel);txt=`涉及关联方的事项共 ${l.length} 项${scope}：`+(l.map(r=>`${r.title}（${r.cp}，${thr(r).lv}）`).join('；')||'无')+'。';cites=l.map(r=>r.id)}
- else if(/担保/.test(q)){const l=rs.filter(r=>r.cat==='A04');txt='提供担保不论金额，均须提交董事会审议并及时披露。'+(l.length?'相关事项：'+l.map(r=>`${r.title}（${wan(r.amt)}，${r.status}）`).join('；')+'。':'');cites=l.map(r=>r.id).concat(['《科创板股票上市规则》第七章'])}
+ else if(/关联/.test(q)&&!/额度|预计/.test(q)){const l=rs.filter(r=>r.rel);txt=`涉及关联方的事项共 ${l.length} 项${scope}：`+(l.map(r=>`${r.title}（${r.cp}，${thr(r).lv}）`).join('；')||'无')+'。';cites=l.map(r=>r.id)}
+ else if(/担保/.test(q)&&!/额度|预计|余额|还剩/.test(q)){const l=rs.filter(r=>r.cat==='A04');txt='提供担保不论金额，均须提交董事会审议并及时披露。'+(l.length?'相关事项：'+l.map(r=>`${r.title}（${wan(r.amt)}，${r.status}）`).join('；')+'。':'');cites=l.map(r=>r.id).concat(['《科创板股票上市规则》第七章'])}
  else if(/阈值|标准|参数/.test(q)){txt=`内部报告标准：单笔或连续 12 个月同类累计 ${S.cfg.internal.toLocaleString()} 万元；披露测算基数：最近一期经审计总资产 ${S.cfg.assets.toLocaleString()} 亿元、市值 ${S.cfg.mcap.toLocaleString()} 亿元；指标占比达到 10% 为达到披露标准，达到 ${S.cfg.near}% 预警。关联交易占比 0.1% 以上且超过 300 万元需披露；提供担保一律审议披露。`;cites=['《科创板股票上市规则》第七章','披露规则参数']}
  else if(/进展.*(时限|多久|什么时候)|时限/.test(q)){txt='已报送事项发生签署协议、重大变化、完成审批、付款或过户异常、完成工商变更或过户等进展时，应在进展发生后及时提交进展报送（进展流转审批表 + 进展信息表 + 证明文件），具体时限以公司《重大信息内部报告制度》为准。';cites=['《重大信息内部报告制度》']}
+ else if(/额度|预计|募集资金|理财|衍生品|套期|现金管理|还剩/.test(q)){if(!['vp','ceo','ir','sec'].includes(me().role)){txt='年度额度执行情况仅向公司领导和董事会办公室开放，如需了解请联系董办。'}else{const k=/关联/.test(q)?'日常关联交易':/担保/.test(q)?'对外担保':/衍生|套期|外汇/.test(q)?'金融衍生品':/募集/.test(q)?'募集资金使用':/理财|现金管理/.test(q)?'现金管理与理财':'';const qs=k?S.quotas.filter(x=>x.grp===k):/超|80|预警|关注/.test(q)?qWarn():S.quotas;
+  txt=(qs.length?qs.map(x=>{const u=qUse(x);return `${x.name}：额度 ${wan(x.amt)}，已发生 ${wan(u.act)}（${(u.rate*100).toFixed(1)}%）${u.fly?'，在途 '+wan(u.fly):''}，剩余 ${wan(Math.max(0,u.left))}，${u.st}`}).join('；'):'目前没有需要关注的额度')+`。数据截至 ${S.qT}。`;cites=['统计分析 · 年度额度'].concat(qs.flatMap(x=>qUse(x).ids))}}
+ else if(/线索|采集/.test(q)){const l=S.leads.filter(x=>me().role==='ir'||x.unit===me().unit);const p=l.filter(x=>['待确认','待董办复核'].includes(x.st));txt=`本年自动采集识别疑似重大事项 ${Object.values(LEADHIST).reduce((a,x)=>a+x[1],0)+S.leads.length} 条（合同管理系统、OA、ERP、共享盘、专用邮箱）。${me().role==='ir'?'全公司':'您单位'}当前待处理 ${p.length} 条${p.length?'：'+p.map(x=>x.title).join('；'):''}。`;cites=[]}
  else if(/超时|逾期|催办/.test(q)&&!['reporter'].includes(me().role)){const l=rs.filter(r=>r.status==='审批中'&&wdays(lastT(r))>(SLA[r.stage]||1));txt=l.length?`当前超时事项 ${l.length} 件：`+l.map(r=>`${r.title}（${STAGES[r.stage]}，${handlers(r).map(nm).join('、')}，已停留 ${wdays(lastT(r)).toFixed(1)} 个工作日）`).join('；')+'。':'当前没有超时事项。';cites=l.map(r=>r.id)}
  else if(/公告/.test(q)){const l=rs.filter(r=>r.ann);txt=l.length?'已披露事项及公告：'+l.map(r=>`${r.title}，公告编号 ${r.ann.no}，${r.ann.date}`).join('；')+'。':'暂无已披露公告。';cites=l.map(r=>r.id)}
  else if(/要不要披露|是否.*披露|需不需要披露|需要披露吗/.test(q)){const kw=q.replace(/要不要披露|是否需要披露|需不需要披露|需要披露吗|[？?。的]/g,'');const r=match(kw);
@@ -613,13 +654,6 @@ const answer=q=>{
   txt=sc.length?'找到以下相关事项'+scope+'：'+sc.map(x=>`${x.r.title}：${x.r.summary.slice(0,48)}…`).join('；'):'在您有权限查看的信息中未找到相关内容。';cites=sc.map(x=>x.r.id)}
  return {txt,cites};
 };
-V.kb=()=>{const c=S.chat[S.me]||(S.chat[S.me]=[]);
- const qs=me().role==='reporter'?['购买或出售资产需要提交哪些材料？','对外投资需要提交哪些材料？','刻蚀设备采购的最新进展？','披露标准参数是多少？']:['今年对外投资累计金额是多少？','哪些事项涉及关联方？','北京基地增资到哪个环节了？','提供担保有什么要求？','披露标准参数是多少？'];
- return `<h1>智能问答</h1><p class="sub">基于已报送事项、附件与制度规则作答，回答附来源，可点击查看原事项</p>
- <div class="card"><div class="chat" id="chat">${c.length?'':`<div class="msg a">您好，${esc(me().name)}。可以问我某个事项的进展、某类事项的报送要求、累计金额或披露标准等问题。</div>`}${c.map(m=>`<div class="msg ${m.a?'a':'u'}">${esc(m.txt)}${m.cites?.length?'<div>'+m.cites.map(x=>/^\d/.test(x)?`<button type="button" class="cite" data-go="rec-${x}">${x}</button>`:`<span class="cite">${esc(x)}</span>`).join('')+'</div>':''}</div>`).join('')}</div>
- <form id="ask" class="row" style="margin-top:12px"><input type="text" id="q" placeholder="请输入问题" style="flex:1" autocomplete="off"><button class="btn p">发送</button></form>
- <div class="row" style="margin-top:10px;gap:6px">${qs.map(q=>`<button type="button" class="btn s" data-q="${q}">${q}</button>`).join('')}</div></div>`};
-
 /* ---------- 董办 ---------- */
 V.monitor=()=>{const ing=S.records.filter(r=>INFLIGHT.includes(r.status)).sort((a,b)=>wdays(lastT(b))-wdays(lastT(a)));
  return `<h1>流程监控</h1><p class="sub">全部在途事项的当前环节、处理人与停留时长</p><div class="card"><div class="scroll"><table class="stack"><thead><tr><th>编号</th><th>事项</th><th>报送单位</th><th>当前环节</th><th>处理人</th><th>停留</th><th></th></tr></thead><tbody>${ing.map(r=>`<tr><td class="mono"><a href="#rec-${r.id}">${r.id}</a></td><td>${esc(r.title)}</td><td>${esc(r.unit)}</td><td>${esc(curStep(r))}</td><td>${handlers(r).map(nm).join('、')}</td><td>${waitCell(r)}</td><td>${r.status==='审批中'&&!isTodo(r)?`<button type="button" class="btn s" data-urge="${r.id}">催办</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`};
@@ -637,12 +671,27 @@ V.stats=()=>{
  const lv={};rs.forEach(r=>{const l=thr(r).lv;lv[l]=(lv[l]||0)+1});
  const st={};rs.forEach(r=>st[r.status]=(st[r.status]||0)+1);
  const sl=[1,2,3,4,5,6].map(s=>{const ds=[];S.records.forEach(r=>{const a=s===1?S.logs.find(l=>l.rid===r.id&&l.act==='提交报送'):null;const o=s===2?Object.values(r.ops[2]||{}).sort((a,b)=>a.t<b.t?1:-1)[0]:r.ops[s];const p=s===1?a?.t:s===2?r.ops[1]?.t:s===3?Object.values(r.ops[2]||{}).map(x=>x.t).sort().pop()||r.ops[1]?.t:r.ops[s-1]?.t;if(o&&p)ds.push(Math.max(0,(new Date(o.t.replace(' ','T'))-new Date(p.replace(' ','T')))/864e5))});return [STAGES[s],ds.length?ds.reduce((a,b)=>a+b,0)/ds.length:0]});const mxS=Math.max(...sl.map(x=>x[1]),1);
- return `<h1>统计分析</h1><p class="sub">报送数量、金额、披露标准与审批时效</p>
+ const tab=S.ui.st||'quota',tabs=[['quota','年度额度'],['report','报送分析'],['lead','线索采集']];
+ const head=`<h1>统计分析</h1><p class="sub">年度额度预计执行、重大事项报送与自动采集线索</p><div class="tabs">${tabs.map(([k,l])=>`<button type="button" data-st="${k}" class="${tab===k?'on':''}">${l}${k==='quota'&&qWarn().length?`<span class="n" style="background:var(--warnl);color:var(--warn)">${qWarn().length}</span>`:''}</button>`).join('')}</div>`;
+ if(tab==='quota')return head+V.quota();
+ if(tab==='lead')return head+V.leadstat();
+ return head+`
  <div class="grid g4">${kpi('首次报送',rs.length,'','library')}${kpi('涉及金额',wan(rs.reduce((a,r)=>a+r.amt,0)),'gr','library')}${kpi('已披露',(st['已披露']||0),'','library')}${kpi('在途',rs.filter(r=>INFLIGHT.includes(r.status)).length,'wa','library')}</div>
  <div class="grid g2" style="margin-top:16px"><div class="card"><h2>按事项类别 · 涉及金额</h2><div class="bars">${byCat.map(x=>`<div class="b"><span>${x.n}（${x.k}）</span><div class="tr"><div style="width:${x.a/maxA*100}%"></div></div><span class="num">${wan(x.a)}</span></div>`).join('')}</div></div>
  <div class="card"><h2>月度报送量（含进展）</h2><div class="cols">${mc.map(v=>`<div class="c"><div style="height:${Math.max(2,v/mx*100)}%"><span>${v}</span></div></div>`).join('')}</div><div class="clabs">${months.map(m=>`<span>${+m.slice(5)} 月</span>`).join('')}</div></div>
  <div class="card"><h2>按报送单位</h2><div class="bars">${ents.map(x=>`<div class="b"><span>${x.e}</span><div class="tr"><div class="g" style="width:${x.k/mxE*100}%"></div></div><span class="num">${x.k} 项</span></div>`).join('')}</div><div class="hr"></div><h2>披露标准分布</h2><div class="bars">${Object.entries(lv).map(([k,v])=>`<div class="b"><span>${k}</span><div class="tr"><div class="${/达到披露|审议/.test(k)?'r':/接近/.test(k)?'w':'g'}" style="width:${v/rs.length*100}%"></div></div><span class="num">${v} 项</span></div>`).join('')}</div></div>
  <div class="card"><h2>各环节平均处理时长（天）</h2><div class="bars">${sl.map(([s,v])=>`<div class="b"><span>${s}</span><div class="tr"><div style="width:${v/mxS*100}%"></div></div><span class="num">${v.toFixed(1)}</span></div>`).join('')}</div></div></div>`};
+V.quota=()=>{const ed=S.ui.qed&&me().role==='ir';const grps=[...new Set(S.quotas.map(q=>q.grp))];const ws=qWarn();
+ const sum=g=>{const qs=S.quotas.filter(q=>q.grp===g);const a=qs.reduce((x,q)=>x+q.amt,0),u=qs.reduce((x,q)=>x+qUse(q).act,0);return {a,u}};
+ return `<div class="ph" style="margin-bottom:12px"><p class="note" style="margin:0">实际发生额截至 ${esc(S.qT)}，由 ERP、资金管理系统与募集资金专户每日同步；对外担保与募集资金项目同时计入本平台在途事项</p>${me().role==='ir'?(ed?'<div class="row"><button type="button" class="btn" data-act="qcancel">取消</button><button type="button" class="btn p" data-act="qsave">保存额度</button></div>':'<div class="row"><button type="button" class="btn" data-act="qsync">立即同步</button><button type="button" class="btn p" data-act="qedit">维护年度预计</button></div>'):''}</div>
+ ${ws.length?`<div class="alert wa"><b>${ws.length} 项额度需关注：</b>${ws.map(q=>{const u=qUse(q);return `${esc(q.name)}（${(u.rate*100).toFixed(0)}%${u.fly?'，含在途 '+(u.rate2*100).toFixed(0)+'%':''}，${u.st}）`}).join('；')}。超出预计额度的部分须重新履行审议程序并披露。</div>`:''}
+ <div class="grid g4" style="grid-template-columns:repeat(5,minmax(0,1fr))">${grps.map(g=>{const s=sum(g),rt=s.u/s.a;return `<div class="card kpi ${rt>=1?'bd':rt>=.8?'wa':'gr'}"><div class="l">${g}</div><div class="v" style="font-size:26px">${(rt*100).toFixed(0)}%</div><div class="note">${wan(s.u)} / ${wan(s.a)}</div></div>`}).join('')}</div>
+ ${grps.map(g=>`<div class="card" style="margin-top:16px"><h2>${g}<span class="note" style="font-weight:400">${esc(QBASIS[g]||'')}</span></h2><div class="scroll"><table class="stack"><thead><tr><th>额度项目</th><th class="num">年度预计 / 承诺额</th><th class="num">实际发生</th><th class="num">在途事项</th><th style="width:22%">使用率</th><th class="num">剩余额度</th><th>状态</th></tr></thead><tbody>${S.quotas.filter(q=>q.grp===g).map(q=>{const u=qUse(q);return `<tr><td>${esc(q.name)}<div class="note">${esc(q.src)}</div></td><td class="num">${ed?`<input type="number" data-qamt="${q.id}" value="${q.amt/1e8}" style="width:110px;min-height:32px;padding:4px 6px;font-size:14px;text-align:right"> 亿元`:wan(q.amt)}</td><td class="num">${wan(u.act)}</td><td class="num">${u.fly?`${u.ids.map(i=>`<a href="#rec-${i}" class="mono">${i}</a>`).join(' ')}<br>${wan(u.fly)}`:'—'}</td><td><div class="tr" style="height:14px;position:relative"><div class="${u.st==='已用完'?'':u.rate>=1?'r':u.rate>=.8?'w':'g'}" style="width:${Math.min(100,u.rate*100)}%;${u.st==='已用完'?'background:#8a8d90':''}"></div></div><div class="note">${(u.rate*100).toFixed(1)}%${u.fly?` · 含在途 ${(u.rate2*100).toFixed(1)}%`:''}</div></td><td class="num">${u.left<0?'<span style="color:var(--bad)">超出 '+wan(-u.left)+'</span>':u.left<1?'0':wan(u.left)}</td><td><span class="pill ${qCls(u.st)}">${u.st}</span></td></tr>`}).join('')}</tbody></table></div></div>`).join('')}`};
+V.leadstat=()=>{const src=Object.keys(LEADHIST);const rows=src.map(s=>{const h=LEADHIST[s],l=S.leads.filter(x=>x.src===s||(s==='专用邮箱'&&x.src==='专用邮箱'));const conv=h[2]+l.filter(x=>/已报送/.test(x.st)).length,neg=h[3]+l.filter(x=>x.st==='不构成').length,pend=l.filter(x=>['待确认','待董办复核'].includes(x.st)).length;return {s,scan:h[0]+l.length*3,hit:h[1]+l.length,conv,neg,pend}});
+ const T=k=>rows.reduce((a,x)=>a+x[k],0);const mxH=Math.max(...rows.map(x=>x.hit),1);
+ return `<div class="grid g4">${kpi('扫描单据与文件',T('scan').toLocaleString(),'','stats')}${kpi('识别疑似重大事项',T('hit'),'gr','leads',`其中待处理 ${T('pend')} 条`)}${kpi('转为正式报送',T('conv'),'','library',`转报送率 ${(T('conv')/Math.max(1,T('conv')+T('neg'))*100).toFixed(0)}%`)}${kpi('判定不构成',T('neg'),'wa','leads','单位申请、董办复核')}</div>
+ <div class="grid g64" style="margin-top:16px"><div class="card"><h2>按采集来源</h2><div class="scroll"><table class="stack"><thead><tr><th>来源</th><th class="num">扫描</th><th class="num">疑似重大</th><th class="num">转报送</th><th class="num">不构成</th><th class="num">待处理</th><th style="width:30%">处理结构</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${x.s}</b></td><td class="num">${x.scan.toLocaleString()}</td><td class="num">${x.hit}</td><td class="num">${x.conv}</td><td class="num">${x.neg}</td><td class="num">${x.pend}</td><td><div class="tr" style="display:flex;width:${x.hit/mxH*100}%"><div class="g" style="width:${x.conv/x.hit*100}%"></div><div class="w" style="width:${x.neg/x.hit*100}%"></div><div style="width:${x.pend/x.hit*100}%;background:var(--tea)"></div></div></td></tr>`).join('')}</tbody></table></div><p class="note">处理结构：<span style="color:var(--gd)">■</span> 转报送 <span style="color:var(--warn)">■</span> 不构成 <span style="color:var(--tea)">■</span> 待处理</p></div>
+ <div class="card"><h2>按识别事项类别</h2><div class="bars">${[['购买或出售资产',41],['对外投资',19],['提供担保',12],['租入或租出资产',15],['提供财务资助',6],['签订许可使用协议',5]].map(([n,v])=>`<div class="b"><span>${n}</span><div class="tr"><div class="g" style="width:${v/41*100}%"></div></div><span class="num">${v} 条</span></div>`).join('')}</div><div class="hr"></div><h2>待处理线索</h2>${S.leads.filter(x=>['待确认','待董办复核'].includes(x.st)).slice(0,5).map(x=>`<div style="margin:0 0 10px;font-size:13.5px"><b>${esc(x.title)}</b><div class="note">${esc(x.src)} · ${esc(x.unit||'单位未识别')} · ${esc(x.st)}</div></div>`).join('')||'<p class="empty">暂无</p>'}${me().role==='ir'?'<a class="btn s" href="#leads">进入线索中心</a>':''}</div></div>`};
 V.audit=()=>{const q=S.ui.aq||'';const l=S.logs.filter(x=>!q||(x.rid+x.act+x.who+x.detail).includes(q)).slice().reverse();
  return `<h1>审计日志</h1><p class="sub">全部操作写入哈希链，任意一条被修改即无法通过完整性校验</p><div class="row" style="margin-bottom:12px"><input type="text" id="aq" placeholder="按编号、动作、操作人筛选" value="${esc(q)}" style="flex:1;max-width:420px"><button type="button" class="btn p" data-act="verify">完整性校验</button><span id="vres" class="note">共 ${S.logs.length} 条</span></div>
  <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>时间</th><th>对象</th><th>动作</th><th>操作人</th><th>内容</th><th>前序哈希</th><th>本条哈希</th></tr></thead><tbody>${l.slice(0,100).map(x=>`<tr><td style="white-space:nowrap">${x.t}</td><td class="mono">${x.rid}</td><td>${esc(x.act)}</td><td>${esc(x.who)}</td><td style="font-size:13px">${esc(x.detail)}</td><td class="mono">${x.prev.slice(0,10)}</td><td class="mono">${x.h.slice(0,10)}</td></tr>`).join('')}</tbody></table></div><div class="foot"><span>显示最近 ${Math.min(100,l.length)} 条，共 ${l.length} 条</span></div></div>`};
@@ -671,7 +720,19 @@ const shell=(key,inner)=>{const u=me();const nv=navOf();const cur=key==='rec'?(n
  ${u.role!=='admin'?`<form class="gs" id="gs">${ic('search')}<input type="text" id="gsq" placeholder="搜索事项名称或编号" aria-label="搜索"></form><a class="ib" href="#notes" aria-label="消息">${ic('bell')}${unread()?`<span class="d">${unread()}</span>`:''}</a>`:''}
  <button type="button" class="av" id="av" aria-haspopup="true"><i>${u.name.slice(-1)}</i><span>${esc(u.name)}<small>${esc(u.post)}</small></span></button>
  <div class="menu" id="menu"><div class="note" style="padding:6px 12px">${esc(u.no)} · ${esc(u.unit)}</div><button type="button" data-act="switch">切换账号</button><button type="button" data-act="logout">退出登录</button></div></header>
- <main id="view">${inner}</main></div></div>`};
+ <main id="view">${inner}</main></div></div>${u.role==='admin'?'':botView(key)}`};
+const botSug=key=>{const ro=me().role,big=['vp','ceo','ir','sec'].includes(ro);
+ if(key==='rec')return ['这个事项需要披露吗？','这个事项到哪一步了？','这类事项需要提交哪些材料？'];
+ if(key==='stats')return ['哪些年度额度需要关注？','担保额度还剩多少？','募集资金使用进度？','本年自动采集了多少线索？'];
+ if(key==='leads')return ['有哪些待处理的线索？','本年自动采集了多少线索？'];
+ if(key==='new')return ['购买或出售资产需要提交哪些材料？','对外投资需要提交哪些材料？','披露标准参数是多少？'];
+ return big?['哪些年度额度需要关注？','当前有哪些超时事项？','哪些事项涉及关联方？','今年对外投资累计金额是多少？']:['购买或出售资产需要提交哪些材料？','进展报送有什么时限？','刻蚀设备采购的最新进展？']};
+const botView=key=>{const c=S.chat[S.me]||[];const rid=key==='rec'?(location.hash.slice(5)):'';S.ui.ctx=rid;const rr=rid&&S.records.find(x=>x.id===rid);
+ if(!S.ui.bot)return `<button type="button" class="botfab" data-act="bot" aria-label="打开智能助手"><i>${ic('bot')}</i><span>智能助手</span></button>`;
+ return `<button type="button" class="botfab" data-act="bot" aria-label="收起智能助手"><i>${ic('bot')}</i><span>收起</span></button><div class="bot" role="dialog" aria-label="智能助手"><div class="bh"><i style="width:32px;height:32px;border-radius:50%;background:var(--g);color:#000;display:grid;place-items:center">${ic('bot')}</i><div><b>智能助手</b><small>${rr?'当前事项：'+esc(rr.title):'基于您有权限查看的事项、附件与制度作答'}</small></div><button type="button" data-act="botclr">清空</button><button type="button" data-act="bot" aria-label="关闭">✕</button></div>
+ <div class="chat" id="chat">${c.length?'':`<div class="msg a">您好，${esc(me().name)}。可以问我事项进展、是否需要披露、报送材料、年度额度、线索等问题${rr?'，也可以直接问“这个事项……”':''}。</div>`}${c.map(m=>`<div class="msg ${m.a?'a':'u'}">${esc(m.txt)}${m.cites?.length?'<div>'+m.cites.map(x=>/^\d/.test(x)?`<button type="button" class="cite" data-go="rec-${x}">${x}</button>`:`<span class="cite">${esc(x)}</span>`).join('')+'</div>':''}</div>`).join('')}</div>
+ <div class="sg">${botSug(key).map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <form id="ask"><input type="text" id="bq" placeholder="输入问题，回车发送" autocomplete="off" aria-label="问题"><button class="btn p s" style="min-height:38px">发送</button></form></div>`};
 const allowed=k=>k==='rec'||k==='new'&&me().role==='reporter'||navOf().some(n=>n[0]===k);
 const render=()=>{
  if(S.cfgNext&&S.cfgNext.eff<=ldate()){S.cfg=S.cfgNext;S.cfgNext=null}
@@ -762,6 +823,7 @@ document.addEventListener('click',e=>{
  if(ds.sub){d.sub=ds.sub;render();return}
  if(ds.yn){d.f[ds.yn]=ds.v;render();return}
  if(ds.step){const ns=Number(ds.step);if(d.step===2&&ns===3){const m=missOf(d);if(m.length){d.err=true;toast('请先完成必填项：'+m.map(x=>x[1]).join('、'));render();return}d.err=false}d.step=ns;if(d.step===2&&d.mode==='progress'&&!d.f.title){const p=S.records.find(r=>r.id===d.parent);if(p)d.f.title='进展：'+p.title}render();window.scrollTo(0,0);return}
+ if(ds.st){S.ui.st=ds.st;render();return}
  if(ds.mt){S.ui.mt=ds.mt;render();return}
  if(ds.lv){S.ui.lv=ds.lv;S.ui.lc='all';render();return}
  if(ds.lt){S.ui.lt=ds.lt;render();return}
@@ -802,6 +864,12 @@ document.addEventListener('click',e=>{
  if(act==='addext'){const r=S.records.find(x=>x.id===(S.ui.ins||S.records.filter(r=>r.status!=='草稿'&&sens(r).startsWith('L3'))[0]?.id));const n=$('#exN').value.trim(),un=$('#exU').value.trim();if(!n||!un){toast('请填写姓名和单位');return}r.ext=(r.ext||[]).concat([{name:n,unit:un,post:$('#exP').value,t:now(),way:'董办补录'}]);log(r.id,'补录外部知情人',S.me,`${n}（${un}，${$('#exP').value}）`);toast('已补录');render();return}
  if(act==='copyins'){const r=S.records.find(x=>x.id===(S.ui.ins||S.records.filter(r=>r.status!=='草稿'&&sens(r).startsWith('L3'))[0]?.id));const tsv=['序号\t知情人\t单位\t职务/身份\t知悉时间\t知悉方式'].concat(insiders(r).map((x,i)=>[i+1,x.name,x.unit,x.post,x.t,x.way].join('\t'))).join('\n');navigator.clipboard?.writeText(tsv).then(()=>toast('已复制，可粘贴到 Excel'),()=>toast('复制失败，请手动选择表格内容'));log(r.id,'导出知情人名单',S.me,'复制名单');return}
  if(act==='clearq'){S.ui.q='';render();return}
+ if(act==='qedit'){S.ui.qed=true;render();return}
+ if(act==='qcancel'){S.ui.qed=false;render();return}
+ if(act==='qsave'){const ch=[];document.querySelectorAll('[data-qamt]').forEach(i=>{const q=S.quotas.find(x=>x.id===i.dataset.qamt),v=Math.round(Number(i.value)*1e8);if(v>0&&v!==q.amt){ch.push(`${q.name} ${wan(q.amt)} → ${wan(v)}`);q.amt=v}});S.ui.qed=false;if(ch.length)log('CFG','维护年度预计额度',S.me,ch.join('；'));toast(ch.length?`已更新 ${ch.length} 项额度`:'额度未变化');render();return}
+ if(act==='qsync'){S.qT=now();log('CFG','同步额度实际发生额',S.me,'ERP、资金管理系统、募集资金专户');toast('已同步最新实际发生额');render();return}
+ if(act==='bot'){S.ui.bot=!S.ui.bot;render();if(S.ui.bot)setTimeout(()=>$('#bq')?.focus(),30);return}
+ if(act==='botclr'){S.chat[S.me]=[];render();return}
  if(act==='readall'){S.notes.forEach(n=>{if(n.to===S.me)n.read=true});render();return}
  if(act==='cancel'){S.draft=null;go(me().role==='reporter'?'mine':'home');return}
  if(act==='gensum'){const need=[['amt','金额']].concat(d.cat==='A02'?[]:[['cp','交易对方']]).filter(([k])=>!String(d.f[k]||'').trim());if(d.cat==='A02'&&!(d.f.co||d.f.proj))need.push(['co','投资标的名称']);if(need.length){toast('请先填写：'+need.map(x=>x[1]).join('、')+'，再智能生成');return}d.f.summary=genSummary(d);toast('已生成事项概述，请核对后修改');render();return}
@@ -825,7 +893,7 @@ document.addEventListener('change',e=>{const t=e.target,d=S.draft;
 });
 const ask=q=>{if(!q.trim())return;const c=S.chat[S.me]||(S.chat[S.me]=[]);c.push({txt:q});c.push({a:1,...answer(q)});log('QA','智能问答',S.me,q);render()};
 document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id;
- if(id==='ask')ask($('#q').value);
+ if(id==='ask'){ask($('#bq').value);setTimeout(()=>$('#bq')?.focus(),30)}
  if(id==='gs'){const q=$('#gsq').value.trim();if(!q)return;S.ui.lc='all';S.ui.ls='';S.ui.lu='';const r=S.records.find(x=>x.id===q&&canSee(x));if(r){go('rec-'+r.id);return}if(navOf().some(n=>n[0]==='library')){S.ui.q=q;go('library')}else{S.ui.mt='all';S.ui.q=q;go('mine')}}
  if(id==='login'){const no=$('#lno').value.trim(),u=USERS.find(x=>x.no.toLowerCase()===no.toLowerCase());if(!u||$('#lpw').value!=='Cxmt@2026'){$('#lerr').textContent='工号或密码错误';return}S.me=u.id;S.recent=[u.id,...S.recent.filter(x=>x!==u.id)].slice(0,13);S.ui={};log('LOGIN','登录',u.id,'账号密码登录');location.hash='';render()}
  if(id==='cfg'){const fd=new FormData(e.target);const old=JSON.stringify(S.cfg);const nc={assets:+fd.get('assets')||1,mcap:+fd.get('mcap')||1,internal:+fd.get('internal')||0,near:Math.min(10,+fd.get('near')||8),eff:fd.get('eff')};if(nc.eff>ldate()){S.cfgNext=nc;log('CFG','修改披露规则参数（待生效）',S.me,`${old} → ${JSON.stringify(nc)}`);toast('已保存，将于 '+nc.eff+' 生效');render();return}S.cfg=nc;S.cfgNext=null;log('CFG','修改披露规则参数',S.me,`${old} → ${JSON.stringify(S.cfg)}`);toast('已保存，在途事项已按新参数重新测算');render()}

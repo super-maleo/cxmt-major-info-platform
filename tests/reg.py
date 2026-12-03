@@ -52,9 +52,9 @@ async def main():
     await login(pg,'陈洁'); await pg.evaluate("location.hash='#leads'"); await pg.click('[data-lt="待董办复核"]'); await pg.fill('[data-rvwhy="L-0408"]','净值超过内部报告标准，须报送'); await pg.click('[data-rv="L-0408"][data-v="0"]')
     await login(pg,'王宇'); print('lead back to 王宇:', 'L-0408' in await pg.evaluate("JSON.stringify(JSON.parse(localStorage.getItem('cxmt-mirs-v3')).leads.filter(l=>l.st==='待确认').map(l=>l.id))"))
     # KB
-    await pg.evaluate("location.hash='#kb'")
+    await pg.click('.botfab')
     for q in ['20261128-01到哪一步了','20261118-01的状态','北京基地增资到哪了']:
-        await pg.fill('#q',q); await pg.click('#ask button'); await pg.wait_for_timeout(60)
+        await pg.fill('#bq',q); await pg.press('#bq','Enter'); await pg.wait_for_timeout(80)
     print((await pg.inner_text('#chat'))[-400:])
     # back to IR + board fail on 20261117-01 (stage 6)
     await login(pg,'黄蕾'); await pg.evaluate("location.hash='#rec-20261117-01'");await pg.wait_for_timeout(80)
