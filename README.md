@@ -55,7 +55,7 @@ python3 -m http.server 8000
 ```
 index.html               原型（单文件）
 docs/screenshots/        各功能截图
-tests/                   Playwright 测试：smoke.py 全角色冒烟，reg.py 端到端回归，features.py 年度额度与智能助手
+tests/                   Playwright 测试：smoke.py 全角色冒烟，reg.py 端到端回归，features.py 年度额度与智能助手，full.py 全流程验收（32 项）
 .github/workflows/       GitHub Pages 部署
 ```
 
@@ -65,6 +65,7 @@ tests/                   Playwright 测试：smoke.py 全角色冒烟，reg.py �
 pip install playwright && python -m playwright install chromium
 python tests/smoke.py   # 每个账号遍历全部菜单
 python tests/reg.py     # 报送 → 审批 → 董事会审议 → 披露；退回重提；线索复核；退回董办
+python tests/full.py    # 草稿、进展报送、线索转报送、催办、分派、知情人、额度、搜索、权限、管理员、移动端
 ```
 
 ## 说明
